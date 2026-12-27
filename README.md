@@ -80,7 +80,7 @@ Give Claude Code a long task and walk away; CCM can play a sound when it **needs
 | **OpenRouter** | OpenRouter (one key, all models) | any slug — live list, incl `:free` |
 | **Mistral** (native key) | local claude-code-router | `mistral-large-latest`, `codestral-latest`, … |
 | **OpenAI** (native key) | local claude-code-router | `gpt-4o`, `gpt-4.1`, `o4-mini`, … |
-| **GreenPT** (native key) | local claude-code-router | `glm-5.3-flash`, `deepseek-v4.1-flash-1214` (EU) |
+| **GreenPT** (native key) | local claude-code-router | `glm-5.3-flash`, `deepseek-v4.1-flash-1214`, `glm-5.4` (EU, [API credits](https://docs.greenpt.ai/models) required for GLM-5.4) |
 | **Groq** (native key) | local claude-code-router | `llama-3.3-70b-versatile`, `qwen-2.5-coder-32b`, … |
 | **xAI Grok** (native key) | local claude-code-router | `grok-2-latest`, … |
 | **Together AI** (native key) | local claude-code-router | `meta-llama/Llama-3.3-70B-Instruct-Turbo`, … |

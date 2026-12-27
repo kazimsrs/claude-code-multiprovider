@@ -148,6 +148,7 @@ $providers = @(
   # ---- Native-key providers (use the provider's OWN key via a local claude-code-router proxy) ----
   @{ Name='Mistral (native key)';     Kind='proxy'; Base='https://api.mistral.ai/v1';          KeyEnv='MISTRAL_NATIVE_KEY';   ModelEnv='MISTRAL_NATIVE_MODEL';   Default='mistral-large-latest';   Models=@('mistral-large-latest','codestral-latest','mistral-medium-latest','mistral-small-latest','open-mistral-nemo') },
   @{ Name='OpenAI (native key)';      Kind='proxy'; Base='https://api.openai.com/v1';          KeyEnv='OPENAI_NATIVE_KEY';    ModelEnv='OPENAI_NATIVE_MODEL';    Default='gpt-4o';                 Models=@('gpt-4o','gpt-4.1','gpt-4o-mini','o4-mini','gpt-4.1-mini') },
+  @{ Name='GreenPT (native key)';     Kind='proxy'; Base='https://api.greenpt.ai/v1';          KeyEnv='GREENPT_NATIVE_KEY';   ModelEnv='GREENPT_NATIVE_MODEL';   Default='glm-5.3-flash';          Models=@('glm-5.3-flash','deepseek-v4.1-flash-1214','glm-5.4') },
   @{ Name='Groq (native key)';        Kind='proxy'; Base='https://api.groq.com/openai/v1';     KeyEnv='GROQ_NATIVE_KEY';      ModelEnv='GROQ_NATIVE_MODEL';      Default='llama-3.3-70b-versatile';Models=@('llama-3.3-70b-versatile','deepseek-r1-distill-llama-70b','qwen-2.5-coder-32b','moonshotai/kimi-k2-instruct') },
   @{ Name='xAI Grok (native key)';    Kind='proxy'; Base='https://api.x.ai/v1';                KeyEnv='XAI_NATIVE_KEY';       ModelEnv='XAI_NATIVE_MODEL';       Default='grok-2-latest';          Models=@('grok-2-latest','grok-2','grok-beta') },
   @{ Name='Together AI (native key)'; Kind='proxy'; Base='https://api.together.xyz/v1';        KeyEnv='TOGETHER_NATIVE_KEY';  ModelEnv='TOGETHER_NATIVE_MODEL';  Default='meta-llama/Llama-3.3-70B-Instruct-Turbo'; Models=@('meta-llama/Llama-3.3-70B-Instruct-Turbo','Qwen/Qwen2.5-Coder-32B-Instruct','deepseek-ai/DeepSeek-V3') },
@@ -163,6 +164,7 @@ $providers = @(
 $ProxyPresets = @(
   'Mistral   : https://api.mistral.ai/v1',
   'OpenAI    : https://api.openai.com/v1',
+  'GreenPT   : https://api.greenpt.ai/v1',
   'Groq      : https://api.groq.com/openai/v1',
   'Together  : https://api.together.xyz/v1',
   'DeepInfra : https://api.deepinfra.com/v1/openai',

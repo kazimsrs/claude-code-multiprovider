@@ -32,7 +32,7 @@ DeepSeek, GLM (Z.ai), Kimi (Moonshot), Qwen (Alibaba), MiniMax, Anthropic (Claud
 A single **OpenRouter** provider — no more per-vendor entries. Reached through OpenRouter's Anthropic-compatible endpoint (`https://openrouter.ai/api`). The Model box is populated **live from OpenRouter's catalogue** (click *Refresh models*), so you can pick or type **any** slug — including free `:free` models. Free models are supported; the Manager lowers the requested output cap to 4k for `:free` slugs so small-context free models don't 400.
 
 **3. Native key via local claude-code-router (NEW):**
-Use a provider's **own** API key — *without* going through OpenRouter. There are ready-made presets for **Mistral, OpenAI, Groq, xAI (Grok), Together AI, DeepInfra, Cerebras, Fireworks, and a local Ollama** (each pre-wired with the right endpoint — just paste that provider's key), plus a generic **OpenAI-compatible (any)** entry where you type any base URL for anything else that speaks OpenAI Chat Completions. CCM runs a small [claude-code-router](https://github.com/musistudio/claude-code-router) proxy (Node.js) **locally on `127.0.0.1:3456`** that translates between Claude Code's Anthropic protocol and the provider's OpenAI format. It's lightweight, starts fast, runs **only while a native-key provider is active**, and is installed automatically on first use (needs Node.js). Nothing is sent to any third party — the proxy talks straight from your machine to the provider with your key.
+Use a provider's **own** API key — *without* going through OpenRouter. There are ready-made presets for **Mistral, OpenAI, GreenPT, Groq, xAI (Grok), Together AI, DeepInfra, Cerebras, Fireworks, and a local Ollama** (each pre-wired with the right endpoint — just paste that provider's key), plus a generic **OpenAI-compatible (any)** entry where you type any base URL for anything else that speaks OpenAI Chat Completions. CCM runs a small [claude-code-router](https://github.com/musistudio/claude-code-router) proxy (Node.js) **locally on `127.0.0.1:3456`** that translates between Claude Code's Anthropic protocol and the provider's OpenAI format. It's lightweight, starts fast, runs **only while a native-key provider is active**, and is installed automatically on first use (needs Node.js). Nothing is sent to any third party — the proxy talks straight from your machine to the provider with your key.
 
 **4. Custom (any Anthropic-compatible endpoint you enter):**
 Point the Manager at any base URL + token — subscription "coding plans", self-hosted gateways, etc. `https` is required. Test connection now **auto-detects** whether the endpoint wants an `x-api-key` or a `Bearer` token and remembers it, which fixes custom endpoints (e.g. a DeepSeek `…/anthropic` base) that previously configured but wouldn't connect.
@@ -80,6 +80,7 @@ Give Claude Code a long task and walk away; CCM can play a sound when it **needs
 | **OpenRouter** | OpenRouter (one key, all models) | any slug — live list, incl `:free` |
 | **Mistral** (native key) | local claude-code-router | `mistral-large-latest`, `codestral-latest`, … |
 | **OpenAI** (native key) | local claude-code-router | `gpt-4o`, `gpt-4.1`, `o4-mini`, … |
+| **GreenPT** (native key) | local claude-code-router | `glm-5.3-flash`, `deepseek-v4.1-flash-1214` (EU) |
 | **Groq** (native key) | local claude-code-router | `llama-3.3-70b-versatile`, `qwen-2.5-coder-32b`, … |
 | **xAI Grok** (native key) | local claude-code-router | `grok-2-latest`, … |
 | **Together AI** (native key) | local claude-code-router | `meta-llama/Llama-3.3-70B-Instruct-Turbo`, … |
@@ -90,7 +91,7 @@ Give Claude Code a long task and walk away; CCM can play a sound when it **needs
 | **OpenAI-compatible (any)** | local claude-code-router | you type the base URL + model |
 | Custom | any Anthropic-compatible endpoint | whatever the endpoint expects |
 
-Model names change; the Model box is free-type. For OpenRouter, click **Refresh models** to pull the current catalogue, or browse slugs at [openrouter.ai/models](https://openrouter.ai/models). For native-key providers, common base URLs are shown in the Manager (Mistral `https://api.mistral.ai/v1`, OpenAI `https://api.openai.com/v1`, Groq `https://api.groq.com/openai/v1`, Together `https://api.together.xyz/v1`, Ollama `http://localhost:11434/v1`).
+Model names change; the Model box is free-type. For OpenRouter, click **Refresh models** to pull the current catalogue, or browse slugs at [openrouter.ai/models](https://openrouter.ai/models). For native-key providers, common base URLs are shown in the Manager (Mistral `https://api.mistral.ai/v1`, OpenAI `https://api.openai.com/v1`, GreenPT `https://api.greenpt.ai/v1`, Groq `https://api.groq.com/openai/v1`, Together `https://api.together.xyz/v1`, Ollama `http://localhost:11434/v1`).
 
 ## Security — the honest version
 
